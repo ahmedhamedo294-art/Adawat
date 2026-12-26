@@ -33,7 +33,7 @@
     overscroll-behavior-y: none;
   }
   #app { min-height: 100%; display: flex; flex-direction: column; padding-bottom: 76px; }
-  body.has-pages #app { padding-bottom: 152px; }
+  body.has-pages #app { padding-bottom: 176px; }
   header#topbar {
     position: sticky; top: 0; z-index: 20;
     background: var(--teal); color: #fff;
@@ -84,7 +84,7 @@
   .page-item .move button { flex: 1; padding: 6px 0; font-size: 12px; border-radius: 0; background: #fafcfc; color: var(--muted); }
   .page-item .move button + button { border-inline-start: 1px solid var(--line); }
 
-  .actionbar { position: fixed; left: 0; right: 0; bottom: 60px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 60%, rgba(246,248,248,.85)); display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; max-width: 720px; margin: 0 auto; z-index: 15; }
+  .actionbar { position: fixed; left: 0; right: 0; bottom: calc(78px + env(safe-area-inset-bottom)); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 60%, rgba(246,248,248,.85)); display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; max-width: 720px; margin: 0 auto; z-index: 15; }
   .actionbar[hidden] { display: none; }
 
   nav#tabs { position: fixed; bottom: 0; left: 0; right: 0; z-index: 16; display: flex; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
@@ -106,7 +106,10 @@
   .ed-bar button { flex: 1; background: #1c2b2a; color: #fff; }
   .ed-bar button.primary { background: #14b8a6; color: #04211f; }
 
-  #cam video { flex: 1; width: 100%; object-fit: cover; background: #000; }
+  #cam .cam-stage { flex: 1; position: relative; overflow: hidden; background: #000; }
+  #cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  #cam-guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #cam-auto.on { background: #14b8a6; color: #04231f; font-weight: 700; }
   .cam-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px calc(18px + env(safe-area-inset-bottom)); background: #0b1413; }
   .cam-bar button { background: #1c2b2a; color: #fff; }
   .shutter { width: 70px; height: 70px; border-radius: 999px; background: #fff; border: 5px solid rgba(255,255,255,.4); background-clip: padding-box; }
@@ -119,6 +122,7 @@
   #toast { position: fixed; bottom: 150px; left: 50%; transform: translateX(-50%) translateY(10px); background: rgba(16,32,31,.94); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transition: .22s; z-index: 90; pointer-events: none; max-width: 86vw; text-align: center; }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  [hidden] { display: none !important; }
   #tabs button[hidden], .view[hidden] { display: none !important; }
   .group-title { font-size: 12px; font-weight: 700; color: var(--muted); margin: 14px 2px 8px; letter-spacing: .2px; }
   .tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-dark); vertical-align: middle; margin-inline-start: 6px; }
@@ -132,7 +136,10 @@
   .ci-cap { position: absolute; bottom: 0; inset-inline-start: 0; background: rgba(15,118,110,.9); color: #fff; font-size: 10px; padding: 1px 6px; border-start-end-radius: 8px; }
   .ci-btns { display: flex; flex-direction: column; gap: 4px; }
   .ci-btns button { font-size: 11px; padding: 5px 8px; }
-  .sheet-preview { display: block; width: 100%; margin-top: 10px; border-radius: 10px; box-shadow: var(--shadow); }
+  .sheet-preview { display: block; width: 100%; margin-top: 6px; border-radius: 10px; box-shadow: var(--shadow); background: #fff; }
+  .preview-wrap { margin-top: 10px; }
+  .preview-cap { font-size: 11px; font-weight: 700; color: var(--muted); margin: 2px 2px 4px; }
+  .preview-text { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 12.5px; line-height: 1.6; max-height: 220px; overflow: auto; white-space: pre-wrap; }
   .result { margin-top: 10px; background: var(--teal-soft); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: var(--teal-dark); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .result .grow { flex: 1; }
   .result button { background: #fff; color: var(--teal-dark); font-weight: 700; font-size: 12.5px; padding: 8px 12px; }
@@ -253,9 +260,9 @@
       <div class="note">التحويل بيحصل على الجهاز نفسه، مفيش ملفات بتطلع على أي سيرفر.</div>
     </section>
 
-    <section id="view-cards" class="view" hidden>
+    <section id="view-cards" class="view">
       <div class="chips">
-        <label class="chip"><span class="lbl">مقاس الكارت</span>
+        <label class="chip"><span class="lbl">المقاس</span>
           <select id="card-size">
             <option value="85x54" selected>85×54 مم (كارت)</option>
             <option value="54x85">54×85 مم (طول)</option>
@@ -267,12 +274,13 @@
         </label>
         <label class="chip"><span class="lbl">الوجهين</span>
           <select id="card-flip">
-            <option value="long" selected>قلب على الحافة الطويلة</option>
-            <option value="short">قلب على الحافة القصيرة</option>
-            <option value="none">وش بس (بدون ضهر)</option>
+            <option value="repeat" selected>وش وضهر</option>
+            <option value="none">وش بس</option>
+            <option value="mirror-long">ضهر معكوس ←→</option>
+            <option value="mirror-short">ضهر معكوس ↕</option>
           </select>
         </label>
-        <label class="chip"><span class="lbl">خطوط القص</span>
+        <label class="chip"><span class="lbl">القص</span>
           <select id="card-marks">
             <option value="1" selected>تظهر</option>
             <option value="0">مخفية</option>
@@ -299,7 +307,7 @@
         </div>
         <button id="btn-card-pdf" class="wide primary" style="margin-top:8px;">تجهيز ورقة الطباعة (PDF)</button>
         <div class="note" id="card-count"></div>
-        <div class="note">الطباعة على الوجهين: اختار «قلب على الحافة الطويلة» لو الطابعة بتقلب كالكتاب، و«القصيرة» لو بتقلب لفوق. جرّب ورقة واحدة الأول.</div>
+        <div class="note">«وش وضهر» بيطبع الورقة مرتين، الصفحة التانية زي الأولى بالظبط، والطابعة هي اللي بتقلب. لو الطابعة مش بتقلب لوحدها، اختار «ضهر معكوس». جرّب ورقة واحدة الأول وشوف الضهر طالع مظبوط ورا الوش.</div>
       </div>
     </section>
   </main>
@@ -312,17 +320,21 @@
   <nav id="tabs">
     <button data-view="scan" class="active"><span class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-inline-end:6px"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a2 2 0 0 0 1.7-1l.4-.6A2 2 0 0 1 10.5 3.5h3a2 2 0 0 1 1.7.9l.4.6a2 2 0 0 0 1.7 1h1.2A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg></span>الماسح</button>
     <button data-view="convert"><span class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></span>التحويل</button>
-    <button data-view="cards" hidden><span class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span>بطايق</button>
+    <button data-view="cards"><span class="ti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span>بطايق</button>
   </nav>
 </div>
 
 <!-- camera -->
 <div id="cam" class="overlay" hidden>
   <div class="top"><span>صوّر الورقة كاملة جوه الإطار</span><span class="sub" id="cam-count"></span></div>
-  <video id="cam-video" playsinline muted autoplay></video>
+  <div class="cam-stage">
+    <video id="cam-video" playsinline muted autoplay></video>
+    <canvas id="cam-guide"></canvas>
+  </div>
   <div class="cam-bar">
     <button id="cam-close">إغلاق</button>
     <button id="cam-shot" class="shutter" aria-label="تصوير"></button>
+    <button id="cam-auto" class="on" aria-pressed="true">تلقائي</button>
     <button id="cam-pick">معرض</button>
   </div>
 </div>
