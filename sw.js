@@ -1,4 +1,4 @@
-const CACHE = 'adawat-v1';
+const CACHE = 'adawat-v3';
 const ASSETS = [
   './', './index.html', './bundle.js', './manifest.webmanifest',
   './vendor/pdf.min.js', './vendor/pdf.worker.min.js',
