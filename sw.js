@@ -1,8 +1,11 @@
-const CACHE = 'adawat-v3';
+const CACHE = 'adawat-v4';
 const ASSETS = [
   './', './index.html', './bundle.js', './manifest.webmanifest',
   './vendor/pdf.min.js', './vendor/pdf.worker.min.js',
   './vendor/Amiri-Regular.ttf', './vendor/Amiri-Bold.ttf',
+  './vendor/ocr/tesseract.min.js', './vendor/ocr/worker.min.js',
+  './vendor/ocr/tesseract-core-simd-lstm.wasm.js', './vendor/ocr/tesseract-core-lstm.wasm.js',
+  './vendor/ocr/lang/ara.traineddata.gz', './vendor/ocr/lang/eng.traineddata.gz',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'
 ];
 self.addEventListener('install', (e) => {
